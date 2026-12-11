@@ -46,3 +46,19 @@ jobs:
 
       - name: Build the app with Netlify, ensure typecheck passes
         run: npx netlify build --offline
+
+      # Serve the production build and check it renders and calculates
+      # correctly in desktop and mobile Chromium
+      - name: Install Playwright browser
+        run: npx playwright install --with-deps chromium
+
+      - name: Run end-to-end tests
+        run: npm run test:e2e
+
+      - name: Upload test report
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 14

@@ -2,3 +2,5 @@
 build
 coverage
 workflows
+test-results
+playwright-report
