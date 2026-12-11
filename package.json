@@ -47,5 +47,8 @@
     "fsevents": false,
     "netlify-cli": false,
     "unix-dgram": false
+  },
+  "engines": {
+    "node": ">=22.13.0"
   }
 }
